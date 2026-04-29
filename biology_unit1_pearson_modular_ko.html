@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Unit 1 — Pearson Edexcel International GCSE Modular</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:15px;line-height:1.6}
+.app{max-width:940px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:22px;font-weight:600;margin-bottom:4px}
+h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.subtitle{font-size:13px;color:#666;margin-bottom:20px}
+
+/* NAV */
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.nb{padding:7px 14px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#555;cursor:pointer;font-family:inherit}
+.nb:hover{background:#f0f0f0}
+.nb.on{background:#1a56db;color:#fff;border-color:#1a56db}
+
+/* SUB NAV for KO sections */
+.snav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;padding:12px;background:#fff;border:1px solid #e0e0e0;border-radius:10px}
+.snb{padding:5px 12px;font-size:12px;border:1px solid #ccc;border-radius:6px;background:#f9f9f9;color:#555;cursor:pointer;font-family:inherit;font-weight:500}
+.snb:hover{background:#f0f0f0}
+.snb.on{background:#166534;color:#fff;border-color:#166534}
+
+.pg{display:none}.pg.on{display:block}
+.ko-section{display:none}.ko-section.on{display:block}
+
+/* CARDS */
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px}
+.c-green{border-left:4px solid #22c55e}
+.c-teal{border-left:4px solid #14b8a6}
+.c-blue{border-left:4px solid #3b82f6}
+.c-purple{border-left:4px solid #8b5cf6}
+.c-amber{border-left:4px solid #f59e0b}
+.c-red{border-left:4px solid #ef4444}
+.c-coral{border-left:4px solid #f97316}
+.c-pink{border-left:4px solid #ec4899}
+.c-lime{border-left:4px solid #84cc16}
+.c-indigo{border-left:4px solid #6366f1}
+.c-sky{border-left:4px solid #0ea5e9}
+.c-rose{border-left:4px solid #f43f5e}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* BADGES */
+.bdg{display:inline-block;padding:2px 10px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:7px}
+.b-green{background:#dcfce7;color:#166534}
+.b-teal{background:#ccfbf1;color:#0f766e}
+.b-blue{background:#dbeafe;color:#1e40af}
+.b-purple{background:#ede9fe;color:#6d28d9}
+.b-amber{background:#fef3c7;color:#92400e}
+.b-red{background:#fee2e2;color:#991b1b}
+.b-coral{background:#ffedd5;color:#9a3412}
+.b-pink{background:#fce7f3;color:#9d174d}
+.b-lime{background:#f7fee7;color:#3f6212}
+.b-indigo{background:#e0e7ff;color:#3730a3}
+.b-sky{background:#e0f2fe;color:#075985}
+.b-rose{background:#ffe4e6;color:#9f1239}
+
+.fbox{background:#f3f4f6;border-radius:8px;padding:9px 14px;font-size:15px;font-weight:700;text-align:center;margin:8px 0}
+.fbox-sm{background:#f3f4f6;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;text-align:center;margin:5px 0}
+
+.row{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f0}
+.row:last-child{border-bottom:none}
+.tm{font-weight:600;font-size:13px;min-width:155px;flex-shrink:0}
+.df{font-size:13px;color:#444;line-height:1.5}
+
+.st{font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;margin-top:18px}
+.divider{border:none;border-top:3px solid #e0e0e0;margin:22px 0}
+
+/* TOPIC BANNERS */
+.topic-banner{border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;color:#fff;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.tb-green{background:#166534}
+.tb-teal{background:#0f766e}
+.tb-blue{background:#1e40af}
+.tb-purple{background:#6d28d9}
+.tb-amber{background:#92400e}
+.tb-coral{background:#9a3412}
+.tb-lime{background:#3f6212}
+.tb-indigo{background:#3730a3}
+.tb-sky{background:#075985}
+.tb-rose{background:#9f1239}
+
+/* ALERT BOXES */
+.warn{background:#fee2e2;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13px;color:#991b1b;margin-top:9px;line-height:1.5}
+.info{background:#dbeafe;border-left:4px solid #3b82f6;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13px;color:#1e40af;margin-top:9px;line-height:1.5}
+.success{background:#dcfce7;border-left:4px solid #22c55e;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13px;color:#166534;margin-top:9px;line-height:1.5}
+.amber-box{background:#fef3c7;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13px;color:#92400e;margin-top:9px;line-height:1.5}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;font-weight:600;border-bottom:2px solid #e0e0e0;background:#f9f9f9}
+td{padding:7px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+
+/* CELL DIAGRAM */
+.cell-wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.cell-box{background:#f9f9f9;border:1px solid #e0e0e0;border-radius:10px;padding:12px;flex:1;min-width:180px;max-width:280px}
+.cell-title{font-size:13px;font-weight:700;text-align:center;margin-bottom:8px}
+
+/* SELF ASSESSMENT */
+.rag-section{margin-bottom:18px}
+.rag-header{font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px 8px 0 0;color:#fff}
+.rh-green{background:#166534}.rh-teal{background:#0f766e}.rh-blue{background:#1e40af}
+.rh-purple{background:#6d28d9}.rh-amber{background:#92400e}.rh-coral{background:#9a3412}
+.rh-lime{background:#3f6212}.rh-indigo{background:#3730a3}.rh-sky{background:#075985}
+.rh-rose{background:#9f1239}
+.rag-body{background:#fff;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.rag-row{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;gap:8px}
+.rag-row:last-child{border-bottom:none}
+.rag-skill{font-size:13px;flex:1;min-width:200px;line-height:1.4}
+.rag-btns{display:flex;gap:5px;flex-shrink:0}
+.rb2{padding:5px 13px;font-size:12px;border:1px solid #ccc;border-radius:6px;background:#f9f9f9;cursor:pointer;font-family:inherit;font-weight:600}
+.rb2:hover{opacity:.85}
+.rg{background:#16a34a;color:#fff;border-color:#16a34a}
+.ra{background:#d97706;color:#fff;border-color:#d97706}
+.rr{background:#dc2626;color:#fff;border-color:#dc2626}
+
+/* DIAGNOSTIC */
+.qb{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:14px}
+.qt{font-size:14px;margin-bottom:12px;line-height:1.55}
+.ob{display:block;width:100%;text-align:left;padding:8px 14px;margin-bottom:6px;font-size:13px;border:1px solid #ddd;border-radius:8px;background:#f9f9f9;color:#1a1a1a;cursor:pointer;font-family:inherit}
+.ob:hover:not(:disabled){background:#f0f0f0}
+.ob:disabled{cursor:default}
+.oc{background:#dcfce7;color:#166534;border-color:#22c55e;font-weight:600}
+.ow{background:#fee2e2;color:#991b1b;border-color:#ef4444}
+.orc{background:#dcfce7;color:#166534;border-color:#22c55e}
+.fb{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:8px;line-height:1.5;display:none}
+.fb.on{display:block}
+.fbc{background:#dcfce7;color:#166534}
+.fbw{background:#fee2e2;color:#991b1b}
+
+/* CALC */
+.ci{width:100%;padding:8px 12px;font-size:14px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;margin:8px 0;font-family:inherit}
+.ci:focus{outline:2px solid #3b82f6;border-color:#3b82f6}
+.ckb{padding:8px 20px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;color:#1a1a1a;cursor:pointer;font-family:inherit;font-weight:500}
+.ckb:hover{background:#f0f0f0}
+
+/* FOLLOW-UP */
+.si{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:10px}
+.ss{font-size:14px;margin-bottom:11px;line-height:1.55}
+.sbs{display:flex;gap:8px;flex-wrap:wrap}
+.sb{padding:7px 18px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;color:#555;cursor:pointer;font-family:inherit;font-weight:500}
+.sb:hover{background:#f0f0f0}
+.sg{background:#16a34a;color:#fff;border-color:#16a34a}
+.sam{background:#d97706;color:#fff;border-color:#d97706}
+.sr{background:#dc2626;color:#fff;border-color:#dc2626}
+
+.ab{padding:10px 26px;font-size:14px;border:none;border-radius:8px;background:#1a56db;color:#fff;cursor:pointer;font-family:inherit;font-weight:600}
+.ab:hover{background:#1e40af}
+
+/* SUMMARY */
+.tr2{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;gap:6px}
+.tr2:last-child{border-bottom:none}
+.pill{padding:3px 11px;border-radius:20px;font-size:12px;font-weight:600}
+.pig{background:#dcfce7;color:#166534}
+.pia{background:#fef3c7;color:#92400e}
+.pir{background:#fee2e2;color:#991b1b}
+.stat-card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem;text-align:center}
+.stat-label{font-size:12px;color:#888;margin-bottom:6px}
+.stat-val{font-size:24px;font-weight:700}
+
+.progress-wrap{background:#e0e0e0;border-radius:4px;height:7px;margin:4px 0 8px}
+.progress-bar{height:7px;border-radius:4px;transition:width 0.5s}
+
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}.rag-row{flex-direction:column;align-items:flex-start}}
+@media print{.nav,.snav,.ab{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="nav">
+  <button class="nb on" onclick="sp('ko')">📚 Knowledge Organiser</button>
+  <button class="nb" onclick="sp('sa')">✅ RAG Self-Assessment</button>
+  <button class="nb" onclick="sp('dq')">❓ Diagnostic Questions</button>
+  <button class="nb" onclick="sp('fu')">📝 Follow-Up Questions</button>
+  <button class="nb" onclick="bs();sp('sm')">📊 My Summary</button>
+</div>
+
+<!-- ══════════════════════ KNOWLEDGE ORGANISER ══════════════════ -->
+<div class="pg on" id="pg-ko">
+<h1>Biology Unit 1 — Knowledge Organiser</h1>
+<p class="subtitle">Pearson Edexcel International GCSE Biology (Modular) · Unit code 4WBI1/1B · 90 marks · 1 hour 40 minutes</p>
+
+<div class="snav">
+  <strong style="font-size:12px;color:#888;align-self:center;margin-right:4px">Jump to:</strong>
+  <button class="snb on" onclick="showKO('ko1')">1 · Living Organisms</button>
+  <button class="snb" onclick="showKO('ko2')">2 · Cells &amp; Organisation</button>
+  <button class="snb" onclick="showKO('ko3')">3 · Biological Molecules</button>
+  <button class="snb" onclick="showKO('ko4')">4 · Movement into Cells</button>
+  <button class="snb" onclick="showKO('ko5')">5 · Nutrition</button>
+  <button class="snb" onclick="showKO('ko6')">6 · Respiration</button>
+  <button class="snb" onclick="showKO('ko7')">7 · Gas Exchange</button>
+</div>
+
+<!-- ── SECTION 1: NATURE AND VARIETY ── -->
+<div class="ko-section on" id="ko1">
+<div class="topic-banner tb-green">Topic 1 · The Nature &amp; Variety of Living Organisms</div>
+
+<div class="st">1a · Characteristics of living organisms (MRS GREN)</div>
+<div class="card c-green">
+  <span class="bdg b-green">All living organisms share these 8 characteristics</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="row"><span class="tm"><strong>M</strong>ovement</span><span class="df">All organisms move, either their whole body or parts of it (e.g. plants move towards light).</span></div>
+      <div class="row"><span class="tm"><strong>R</strong>espiration</span><span class="df">Release of energy from food (glucose). Occurs in all cells. May be aerobic or anaerobic.</span></div>
+      <div class="row"><span class="tm"><strong>S</strong>ensitivity</span><span class="df">Response to changes in the environment (stimuli). Internal and external stimuli.</span></div>
+      <div class="row"><span class="tm"><strong>G</strong>rowth</span><span class="df">Permanent increase in size and dry mass. Involves cell division and differentiation.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm"><strong>R</strong>eproduction</span><span class="df">Production of offspring — sexual or asexual. Allows species to continue.</span></div>
+      <div class="row"><span class="tm"><strong>E</strong>xcretion</span><span class="df">Removal of waste products of metabolism (CO₂, urea, excess water) — NOT egestion.</span></div>
+      <div class="row"><span class="tm"><strong>N</strong>utrition</span><span class="df">Taking in nutrients for energy, growth and repair. Autotrophic (plants) or heterotrophic (animals).</span></div>
+      <div class="row"><span class="tm">Control</span><span class="df">Organisms control their internal conditions (homeostasis) — temperature, water, glucose.</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:10px">⚠ Excretion ≠ egestion. Excretion = removal of metabolic waste made inside the body. Egestion = removal of undigested food (faeces) that was never absorbed into the body.</div>
+</div>
+
+<div class="st">1b · Variety of living organisms — five kingdoms</div>
+<div class="card" style="overflow-x:auto">
+<table>
+  <thead>
+    <tr>
+      <th>Kingdom</th>
+      <th>Cell type</th>
+      <th>Cell wall?</th>
+      <th>Nutrition</th>
+      <th>Key features</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong style="color:#166534">Plants</strong></td>
+      <td>Eukaryotic</td>
+      <td>Yes — cellulose</td>
+      <td>Autotrophic (photosynthesis)</td>
+      <td>Multicellular; chloroplasts; store starch/sucrose</td>
+      <td>Maize, peas, beans</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#1e40af">Animals</strong></td>
+      <td>Eukaryotic</td>
+      <td>No</td>
+      <td>Heterotrophic</td>
+      <td>Multicellular; no chloroplasts; store glycogen</td>
+      <td>Humans, insects, fish</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#92400e">Fungi</strong></td>
+      <td>Eukaryotic</td>
+      <td>Yes — chitin</td>
+      <td>Saprotrophic (decompose dead matter)</td>
+      <td>Many are multicellular; body = mycelium of hyphae; store glycogen</td>
+      <td>Mucor (mould), yeast</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#6d28d9">Protoctists</strong></td>
+      <td>Eukaryotic</td>
+      <td>Variable</td>
+      <td>Variable</td>
+      <td>Mostly single-celled; some like animals (Amoeba), some like plants (Chlorella); Plasmodium is pathogenic</td>
+      <td>Amoeba, Chlorella, Plasmodium</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#991b1b">Bacteria</strong></td>
+      <td>Prokaryotic</td>
+      <td>Yes — not cellulose</td>
+      <td>Variable (some autotrophic)</td>
+      <td>Single-celled; no nucleus (nucleoid region); circular DNA; smaller ribosomes; some have flagella</td>
+      <td>Lactobacillus, Pneumococcus</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#9a3412">Viruses</strong></td>
+      <td>Not cells</td>
+      <td>No</td>
+      <td>Parasitic only</td>
+      <td>NOT living organisms; protein coat + DNA/RNA; only reproduce inside host cells; smaller than bacteria</td>
+      <td>Influenza, HIV, bacteriophage</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="card c-teal" style="margin-top:8px">
+  <span class="bdg b-teal">Pathogens — disease-causing organisms</span>
+  <div class="g2" style="margin-top:6px">
+    <div>
+      <div class="row"><span class="tm">Bacterial pathogen</span><span class="df">Pneumococcus → pneumonia. Lactobacillus causes dental decay (not pathogenic when used in food). Salmonella → food poisoning.</span></div>
+      <div class="row"><span class="tm">Viral pathogen</span><span class="df">Influenza virus → flu. HIV → AIDS. Tobacco mosaic virus → stunts plant growth.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Protoctist pathogen</span><span class="df">Plasmodium → malaria. Transmitted by Anopheles mosquito (vector).</span></div>
+      <div class="row"><span class="tm">Fungal pathogen</span><span class="df">Athlete's foot (Tinea). Mucor can infect immunocompromised patients.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Eukaryotic vs Prokaryotic cells</div>
+<div class="card c-blue">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Eukaryotic (plants, animals, fungi, protoctists)</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>True membrane-bound nucleus</li>
+        <li>Linear DNA</li>
+        <li>Membrane-bound organelles (mitochondria, etc.)</li>
+        <li>Larger cells (typically 10–100 μm)</li>
+        <li>Larger ribosomes (80S)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Prokaryotic (bacteria)</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>No true nucleus — circular DNA in nucleoid region</li>
+        <li>No membrane-bound organelles</li>
+        <li>Smaller ribosomes (70S)</li>
+        <li>Smaller cells (typically 0.1–10 μm)</li>
+        <li>May have plasmids, flagella, pili</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div><!-- end ko1 -->
+
+<!-- ── SECTION 2: CELLS & ORGANISATION ── -->
+<div class="ko-section" id="ko2">
+<div class="topic-banner tb-blue">Topic 2a-b · Levels of Organisation &amp; Cell Structure</div>
+
+<div class="st">Levels of organisation</div>
+<div class="card c-blue">
+  <div class="fbox" style="font-size:14px">Cell → Tissue → Organ → Organ System → Organism</div>
+  <div class="g2" style="margin-top:10px">
+    <div>
+      <div class="row"><span class="tm">Cell</span><span class="df">Basic structural and functional unit of all living organisms.</span></div>
+      <div class="row"><span class="tm">Tissue</span><span class="df">Group of similar cells working together for a function. e.g. muscle tissue, xylem tissue.</span></div>
+      <div class="row"><span class="tm">Organ</span><span class="df">Group of different tissues working together. e.g. leaf (palisade, spongy, epidermis, vascular); stomach.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Organ system</span><span class="df">Group of organs working together. e.g. digestive system, circulatory system.</span></div>
+      <div class="row"><span class="tm">Organism</span><span class="df">A complete living thing made of organ systems working together.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Animal cell — structure and function</div>
+<div class="card c-teal">
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Cell membrane</span><span class="df">Controls what enters and leaves the cell. Partially permeable. Phospholipid bilayer with proteins.</span></div>
+      <div class="row"><span class="tm">Nucleus</span><span class="df">Contains DNA (chromosomes). Controls cell activities and protein synthesis.</span></div>
+      <div class="row"><span class="tm">Cytoplasm</span><span class="df">Jelly-like fluid where chemical reactions occur. Contains organelles.</span></div>
+      <div class="row"><span class="tm">Mitochondria</span><span class="df">Site of aerobic respiration. Produces ATP (energy). Has own DNA. Inner membrane = cristae.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Ribosomes</span><span class="df">Site of protein synthesis. Found in cytoplasm and on rough ER. Very small — not visible under light microscope.</span></div>
+      <div class="row"><span class="tm">Rough ER</span><span class="df">Network of membranes with ribosomes. Transports proteins made on ribosomes.</span></div>
+      <div class="row"><span class="tm">Smooth ER</span><span class="df">No ribosomes. Involved in lipid synthesis and detoxification.</span></div>
+      <div class="row"><span class="tm">Golgi apparatus</span><span class="df">Sorts, modifies and packages proteins for secretion or use within the cell.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Plant cell — additional structures</div>
+<div class="card c-green">
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Cell wall</span><span class="df">Rigid outer layer made of <strong>cellulose</strong>. Provides support and shape. Fully permeable.</span></div>
+      <div class="row"><span class="tm">Chloroplasts</span><span class="df">Site of photosynthesis. Contains <strong>chlorophyll</strong> (green pigment). Has own DNA. Inner membranes = thylakoids (grana).</span></div>
+      <div class="row"><span class="tm">Vacuole</span><span class="df">Large, central, fluid-filled sac. Contains cell sap. Maintains turgor pressure.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Tonoplast</span><span class="df">Membrane surrounding the vacuole. Controls what enters/leaves the vacuole.</span></div>
+      <div class="row"><span class="tm">Plasmodesmata</span><span class="df">Channels through cell walls connecting adjacent plant cells. Allow communication and transport.</span></div>
+      <div class="success" style="margin-top:6px">Plant cells have: cell wall, chloroplasts, large central vacuole. Animal cells do NOT have these three structures.</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Specialised cells — structure linked to function</div>
+<div class="card" style="overflow-x:auto">
+<table>
+  <thead><tr><th>Cell</th><th>Adaptations</th><th>Function</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Red blood cell</strong></td><td>Biconcave disc (large SA); no nucleus (more haemoglobin); flexible (fits capillaries)</td><td>Carry oxygen using haemoglobin</td></tr>
+    <tr><td><strong>Sperm cell</strong></td><td>Streamlined; tail (flagellum); many mitochondria; acrosome (enzymes to penetrate egg)</td><td>Swim to and fertilise egg</td></tr>
+    <tr><td><strong>Egg cell (ovum)</strong></td><td>Large food store (yolk); thick membrane after fertilisation prevents polyspermy</td><td>Female gamete; nourish early embryo</td></tr>
+    <tr><td><strong>Ciliated epithelial</strong></td><td>Many cilia on surface; many mitochondria</td><td>Move mucus (and trapped particles) along airways</td></tr>
+    <tr><td><strong>Root hair cell</strong></td><td>Long extension (large SA); thin cell wall; no chloroplasts</td><td>Absorb water and minerals from soil</td></tr>
+    <tr><td><strong>Palisade mesophyll</strong></td><td>Many chloroplasts; cylindrical shape; tightly packed in columns</td><td>Maximise photosynthesis in leaf</td></tr>
+    <tr><td><strong>Guard cell</strong></td><td>Thicker inner wall; contains chloroplasts; changes shape with water content</td><td>Open/close stomata to control gas exchange and water loss</td></tr>
+    <tr><td><strong>Nerve cell (neurone)</strong></td><td>Long axon; myelin sheath; many dendrites</td><td>Rapid transmission of electrical impulses</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="st">Microscopy — magnification and cell size</div>
+<div class="card c-indigo">
+  <div class="g2">
+    <div>
+      <div class="fbox">Magnification = image size ÷ actual size</div>
+      <div class="fbox-sm">Actual size = image size ÷ magnification</div>
+      <div class="info" style="margin-top:8px">Units: always use same units. Convert: 1 mm = 1000 μm. 1 μm = 1000 nm. Typical cell = 10–100 μm. Bacteria = 1–10 μm. Virus = 20–300 nm.</div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Light microscope</span><span class="df">Max mag ~×1500. Can see cells and large organelles (nucleus, chloroplasts). Cheap; can view living cells.</span></div>
+      <div class="row"><span class="tm">Electron microscope</span><span class="df">Max mag ×500,000+. Can see ribosomes, membranes, viruses. Must be dead (fixed). Much more detail.</span></div>
+      <div class="row"><span class="tm">Resolution</span><span class="df">Ability to distinguish two close points as separate. Electron microscope has much greater resolution than light microscope.</span></div>
+    </div>
+  </div>
+</div>
+</div><!-- end ko2 -->
+
+<!-- ── SECTION 3: BIOLOGICAL MOLECULES ── -->
+<div class="ko-section" id="ko3">
+<div class="topic-banner tb-purple">Topic 2c · Biological Molecules</div>
+
+<div class="st">Carbohydrates</div>
+<div class="card c-purple">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Simple sugars (monosaccharides)</h3>
+      <div class="row"><span class="tm">Glucose</span><span class="df">C₆H₁₂O₆. Main respiratory substrate. Sweet, soluble. Two forms: α and β glucose.</span></div>
+      <div class="row"><span class="tm">Fructose</span><span class="df">Isomer of glucose. Found in fruit.</span></div>
+      <div class="row"><span class="tm">Disaccharides</span><span class="df">Two monosaccharides joined by glycosidic bond (condensation reaction). Maltose, sucrose, lactose.</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Polysaccharides (storage &amp; structural)</h3>
+      <div class="row"><span class="tm">Starch</span><span class="df">Storage in plants. Mixture of amylose and amylopectin. Insoluble — does not affect osmosis.</span></div>
+      <div class="row"><span class="tm">Glycogen</span><span class="df">Storage in animals and fungi. More branched than starch. Stored in liver and muscles.</span></div>
+      <div class="row"><span class="tm">Cellulose</span><span class="df">Structural in plant cell walls. β-glucose units. Strong — provides rigidity.</span></div>
+    </div>
+  </div>
+  <div class="st" style="margin-top:14px">Testing for sugars — iodine and Benedict's tests</div>
+  <div class="g2">
+    <div class="amber-box" style="margin-top:0">
+      <strong>Iodine test (starch):</strong> Add iodine solution. Blue-black = starch present. Yellow-brown = no starch.
+    </div>
+    <div class="success" style="margin-top:0">
+      <strong>Benedict's test (reducing sugars):</strong> Heat with Benedict's solution. Blue → green → yellow → orange → brick-red = reducing sugar present. Non-reducing: hydrolyse with HCl first.
+    </div>
+  </div>
+</div>
+
+<div class="st">Proteins</div>
+<div class="card c-blue">
+  <span class="bdg b-blue">Proteins — structure and function</span>
+  <div class="g2" style="margin-top:6px">
+    <div>
+      <div class="row"><span class="tm">Monomer</span><span class="df">Amino acids (20 different types). Joined by <strong>peptide bonds</strong> (condensation reactions) to form polypeptides.</span></div>
+      <div class="row"><span class="tm">Protein structure</span><span class="df">Primary (sequence of amino acids) → secondary (α-helix or β-sheet) → tertiary (3D shape) → quaternary (multiple polypeptides).</span></div>
+      <div class="row"><span class="tm">Enzymes</span><span class="df">Biological catalysts. Lower activation energy. Specific — active site fits one substrate (lock and key model).</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Structural proteins</span><span class="df">Collagen (connective tissue), keratin (hair/nails), actin/myosin (muscle).</span></div>
+      <div class="row"><span class="tm">Transport proteins</span><span class="df">Haemoglobin (oxygen), channel proteins (membrane transport).</span></div>
+      <div class="row"><span class="tm">Biuret test</span><span class="df">Add NaOH then copper sulfate solution. Purple/violet = protein present. Blue = no protein.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Lipids</div>
+<div class="card c-coral">
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Structure</span><span class="df">Triglycerides: 1 glycerol + 3 fatty acids joined by ester bonds (condensation). Phospholipids: 2 fatty acids + phosphate group — form cell membranes.</span></div>
+      <div class="row"><span class="tm">Functions</span><span class="df">Energy store (more than carbohydrates per gram); thermal insulation; protection of organs; waterproofing; cell membrane component.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Emulsion test</span><span class="df">Add ethanol, then water. White emulsion = lipid present. Clear = no lipid.</span></div>
+      <div class="row"><span class="tm">Saturated vs unsaturated</span><span class="df">Saturated = no C=C double bonds (animal fats, solid at room temp). Unsaturated = one or more C=C double bonds (plant oils, liquid).</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Enzymes — factors affecting activity</div>
+<div class="card c-teal">
+  <span class="bdg b-teal">Enzyme kinetics</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="row"><span class="tm">Temperature</span><span class="df">Rate increases up to optimum (body = ~37°C). Above optimum: enzyme <strong>denatures</strong> — active site changes shape permanently. Below optimum: less kinetic energy, fewer collisions, slower rate.</span></div>
+      <div class="row"><span class="tm">pH</span><span class="df">Each enzyme has an optimal pH. Too high or low → changes ionic bonds → distorts active site → denaturing. Pepsin works at pH 2; salivary amylase at pH 7.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Substrate concentration</span><span class="df">More substrate → faster rate (until all active sites are occupied). Rate then plateaus at Vmax.</span></div>
+      <div class="row"><span class="tm">Enzyme concentration</span><span class="df">More enzyme → more active sites → faster rate (as long as substrate is not limiting).</span></div>
+      <div class="row"><span class="tm">Inhibitors</span><span class="df">Competitive: binds active site. Non-competitive: binds elsewhere, changes active site shape. Both reduce activity.</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:10px">Denaturation is <strong>permanent</strong> — cooling does not restore activity once an enzyme is denatured. However, low temperature only slows the enzyme (does not denature it) — warming restores activity.</div>
+</div>
+</div><!-- end ko3 -->
+
+<!-- ── SECTION 4: MOVEMENT INTO CELLS ── -->
+<div class="ko-section" id="ko4">
+<div class="topic-banner tb-teal">Topic 2d · Movement of Substances Into and Out of Cells</div>
+
+<div class="st">Diffusion</div>
+<div class="card c-teal">
+  <span class="bdg b-teal">Diffusion — passive movement</span>
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px"><strong>Definition:</strong> The net movement of particles from a region of higher concentration to a region of lower concentration (down a concentration gradient). Does not require energy (passive).</p>
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">What diffuses?</span><span class="df">Gases (O₂, CO₂), small molecules (glucose, amino acids, water), ions.</span></div>
+      <div class="row"><span class="tm">Rate increased by</span><span class="df">Steeper concentration gradient; higher temperature; larger surface area; thinner membrane; smaller particle size.</span></div>
+      <div class="row"><span class="tm">Examples</span><span class="df">O₂ into cells for respiration; CO₂ out of cells; glucose from gut into blood; O₂ from alveoli into blood.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Facilitated diffusion</span><span class="df">Diffusion through specific protein channels in membrane. Still passive (no energy). Moves larger/charged molecules (e.g. glucose into red blood cells).</span></div>
+      <div class="row"><span class="tm">Fick's Law</span><span class="df">Rate ∝ (SA × concentration gradient) ÷ thickness of exchange surface.</span></div>
+      <div class="fbox-sm" style="margin-top:6px">Rate ∝ SA × conc. gradient ÷ thickness</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Osmosis</div>
+<div class="card c-blue">
+  <span class="bdg b-blue">Osmosis — special case of diffusion</span>
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px"><strong>Definition:</strong> The net movement of <strong>water</strong> molecules from a region of higher water potential to a region of lower water potential through a <strong>selectively (partially) permeable membrane</strong>. Passive — no energy required.</p>
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Water potential</span><span class="df">Pure water has the highest water potential (0 kPa). Adding solutes LOWERS water potential (makes it more negative).</span></div>
+      <div class="row"><span class="tm">Hypotonic solution</span><span class="df">Less concentrated than cell cytoplasm → water moves IN → cell swells (animal: lyse; plant: turgor).</span></div>
+      <div class="row"><span class="tm">Hypertonic solution</span><span class="df">More concentrated than cell cytoplasm → water moves OUT → cell shrinks (animal: crenation; plant: plasmolysis).</span></div>
+      <div class="row"><span class="tm">Isotonic</span><span class="df">Same concentration as cell → no net movement of water.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Turgor</span><span class="df">Plant cell swells with water → pushes against cell wall → cell becomes turgid. Supports plant tissues.</span></div>
+      <div class="row"><span class="tm">Plasmolysis</span><span class="df">Plant cell loses water → cell membrane pulls away from cell wall. Cell becomes flaccid, then plasmolysed.</span></div>
+      <div class="row"><span class="tm">Practical</span><span class="df">Investigate osmosis in potato chips — measure % change in mass. Plot mass change against sucrose concentration to find isotonic point.</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:10px">Osmosis involves only WATER. Solutes cannot cross a selectively permeable membrane (in osmosis). Water moves towards the MORE concentrated solution (where water potential is LOWER).</div>
+</div>
+
+<div class="st">Active transport</div>
+<div class="card c-coral">
+  <span class="bdg b-coral">Active transport — against the gradient</span>
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px"><strong>Definition:</strong> The movement of substances from a region of LOWER concentration to a region of HIGHER concentration (against the concentration gradient) using energy (ATP) and carrier proteins.</p>
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Energy source</span><span class="df">Requires ATP from respiration. Inhibit respiration → active transport stops.</span></div>
+      <div class="row"><span class="tm">Carrier proteins</span><span class="df">Specific proteins in cell membrane act as "pumps". Change shape using ATP to move molecules across.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Examples</span><span class="df">Mineral ion uptake by root hair cells (nitrate from soil into root); glucose and amino acid absorption from gut into blood; reabsorption in kidney tubules.</span></div>
+      <div class="row"><span class="tm">Vs. diffusion</span><span class="df">Active transport: needs energy, against gradient, needs carrier proteins. Diffusion: no energy, down gradient, can use channels or no protein.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card c-purple" style="overflow-x:auto;margin-top:8px">
+  <span class="bdg b-purple">Comparison of transport mechanisms</span>
+  <table style="margin-top:8px">
+    <thead><tr><th></th><th>Diffusion</th><th>Osmosis</th><th>Active Transport</th></tr></thead>
+    <tbody>
+      <tr><td>Direction</td><td>High → low concentration</td><td>High → low water potential</td><td>Low → high concentration</td></tr>
+      <tr><td>Energy needed?</td><td>No (passive)</td><td>No (passive)</td><td>Yes (ATP)</td></tr>
+      <tr><td>Concentration gradient</td><td>Down</td><td>Down (water potential)</td><td>Against</td></tr>
+      <tr><td>Carrier proteins?</td><td>Not always (facilitated: yes)</td><td>No</td><td>Yes</td></tr>
+      <tr><td>What moves?</td><td>Gases, small solutes</td><td>Water only</td><td>Glucose, ions, amino acids</td></tr>
+    </tbody>
+  </table>
+</div>
+</div><!-- end ko4 -->
+
+<!-- ── SECTION 5: NUTRITION ── -->
+<div class="ko-section" id="ko5">
+<div class="topic-banner tb-lime">Topic 2e · Nutrition</div>
+
+<div class="st">Photosynthesis</div>
+<div class="card c-lime">
+  <span class="bdg b-lime">Photosynthesis — making food from light</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="fbox">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</div>
+      <p style="font-size:12px;color:#666;text-align:center;margin-top:2px">(light energy + chlorophyll needed)</p>
+      <div class="row" style="margin-top:8px"><span class="tm">Reactants</span><span class="df">Carbon dioxide (from air via stomata) + Water (from soil via roots and xylem)</span></div>
+      <div class="row"><span class="tm">Products</span><span class="df">Glucose (used for respiration, storage, growth) + Oxygen (released as byproduct)</span></div>
+      <div class="row"><span class="tm">Location</span><span class="df">Chloroplasts — mainly in palisade mesophyll cells of leaves.</span></div>
+      <div class="row"><span class="tm">Chlorophyll</span><span class="df">Green pigment that absorbs light. Mainly absorbs red and blue light; reflects green (hence leaves appear green).</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Limiting factors of photosynthesis</h3>
+      <div class="row"><span class="tm">Light intensity</span><span class="df">More light → faster rate (up to a point). At low light, rate increases proportionally with intensity.</span></div>
+      <div class="row"><span class="tm">CO₂ concentration</span><span class="df">More CO₂ → faster rate (up to a point). Often limiting in a greenhouse.</span></div>
+      <div class="row"><span class="tm">Temperature</span><span class="df">Higher temperature → faster enzyme reactions → faster rate (up to ~25°C). Above: enzymes denature.</span></div>
+      <div class="row"><span class="tm">Water availability</span><span class="df">Stomata close to conserve water → less CO₂ enters → rate decreases.</span></div>
+      <div class="success" style="margin-top:6px">A limiting factor is the one in shortest supply that controls the rate. Even if light is high, if CO₂ is low, CO₂ is the limiting factor.</div>
+    </div>
+  </div>
+  <div class="st" style="margin-top:12px">Leaf adaptations for photosynthesis</div>
+  <div class="g2">
+    <div>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Large, flat surface — maximise light absorption</li>
+        <li>Thin — short diffusion path for CO₂</li>
+        <li>Transparent upper epidermis — light reaches palisade cells</li>
+        <li>Palisade cells packed with chloroplasts near top</li>
+      </ul>
+    </div>
+    <div>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Stomata on lower surface — gas exchange; guard cells control opening</li>
+        <li>Spongy mesophyll — air spaces allow CO₂ to diffuse to all cells</li>
+        <li>Network of xylem and phloem — water/sugar transport</li>
+        <li>Waxy cuticle — reduce water loss</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="st">Human nutrition — the digestive system</div>
+<div class="card c-amber">
+  <span class="bdg b-amber">Digestion — mechanical and chemical</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="row"><span class="tm">Mouth</span><span class="df">Teeth crush food (mechanical digestion). Salivary amylase breaks starch → maltose (chemical digestion). Tongue forms bolus.</span></div>
+      <div class="row"><span class="tm">Oesophagus</span><span class="df">Carries food to stomach via peristalsis. No digestion occurs here.</span></div>
+      <div class="row"><span class="tm">Stomach</span><span class="df">Muscular walls churn food (mechanical). HCl (pH 2) kills bacteria, activates pepsin. Pepsin breaks proteins → peptides. Produces chyme.</span></div>
+      <div class="row"><span class="tm">Small intestine</span><span class="df">Duodenum: bile neutralises acid; pancreatic enzymes (amylase, protease, lipase) complete digestion. Ileum: villi absorb nutrients into blood.</span></div>
+      <div class="row"><span class="tm">Large intestine</span><span class="df">Water reabsorbed. Faeces formed and stored in rectum.</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Digestive enzymes</h3>
+      <div class="row"><span class="tm">Amylase</span><span class="df">Breaks starch → maltose. Made in salivary glands and pancreas. Works at pH 7.</span></div>
+      <div class="row"><span class="tm">Protease (pepsin)</span><span class="df">Breaks proteins → peptides/amino acids. Made in stomach and pancreas. Pepsin: pH 2; pancreatic protease: pH 7-8.</span></div>
+      <div class="row"><span class="tm">Lipase</span><span class="df">Breaks fats → fatty acids + glycerol. Made in pancreas. Works at pH 7-8 in duodenum.</span></div>
+      <div class="row"><span class="tm">Maltase</span><span class="df">Breaks maltose → glucose. On surface of small intestine epithelium.</span></div>
+      <div class="row"><span class="tm">Bile</span><span class="df">Made in liver, stored in gall bladder, released into duodenum. Emulsifies fat (breaks into droplets — larger SA for lipase). Neutralises stomach acid.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Absorption — villi and microvilli</div>
+<div class="card c-teal">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Adaptations of villi</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Finger-like projections — increase surface area enormously</li>
+        <li>Microvilli (brush border) on epithelial cells — further increase SA</li>
+        <li>One cell thick — short diffusion distance</li>
+        <li>Rich blood supply (capillary network) — maintains concentration gradient</li>
+        <li>Lacteals — absorb fatty acids and glycerol into lymph</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">What is absorbed where?</h3>
+      <div class="row"><span class="tm">Glucose + amino acids</span><span class="df">Absorbed into blood capillaries via active transport and facilitated diffusion</span></div>
+      <div class="row"><span class="tm">Fatty acids + glycerol</span><span class="df">Absorbed into lacteals (lymph vessels) — reform into triglycerides in epithelial cells</span></div>
+      <div class="row"><span class="tm">Water</span><span class="df">Absorbed mainly in large intestine by osmosis</span></div>
+      <div class="row"><span class="tm">Minerals/vitamins</span><span class="df">Absorbed in small intestine by active transport or diffusion</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Diet and nutrition</div>
+<div class="card c-red">
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Carbohydrates</span><span class="df">Energy source. Simple (sugars) — quick energy. Complex (starch) — slow release. Excess stored as glycogen or fat.</span></div>
+      <div class="row"><span class="tm">Proteins</span><span class="df">Growth and repair. Not stored — excess deaminated in liver. Essential amino acids must come from diet.</span></div>
+      <div class="row"><span class="tm">Fats/lipids</span><span class="df">Long-term energy store; cell membranes; thermal insulation; fat-soluble vitamins.</span></div>
+      <div class="row"><span class="tm">Vitamins</span><span class="df">Vitamin C: immune function, collagen synthesis (deficiency: scurvy). Vitamin D: calcium absorption (deficiency: rickets).</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Minerals</span><span class="df">Iron: haemoglobin production (deficiency: anaemia). Calcium: bones/teeth. Iodine: thyroxine production.</span></div>
+      <div class="row"><span class="tm">Water</span><span class="df">Solvent for biochemical reactions; temperature regulation; transport medium in blood.</span></div>
+      <div class="row"><span class="tm">Fibre (roughage)</span><span class="df">Cannot be digested. Adds bulk to food. Prevents constipation. Reduces risk of bowel cancer.</span></div>
+      <div class="row"><span class="tm">BMI</span><span class="df">Body mass index = mass(kg) ÷ height²(m). Healthy: 18.5–24.9. Overweight: 25–29.9. Obese: ≥30.</span></div>
+    </div>
+  </div>
+</div>
+</div><!-- end ko5 -->
+
+<!-- ── SECTION 6: RESPIRATION ── -->
+<div class="ko-section" id="ko6">
+<div class="topic-banner tb-amber">Topic 2f · Respiration</div>
+
+<div class="st">Aerobic respiration</div>
+<div class="card c-amber">
+  <span class="bdg b-amber">Aerobic respiration — uses oxygen</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="fbox">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ ATP)</div>
+      <div class="row" style="margin-top:8px"><span class="tm">Glucose</span><span class="df">Main respiratory substrate. Broken down completely to CO₂ and water.</span></div>
+      <div class="row"><span class="tm">Oxygen</span><span class="df">Required — acts as final electron acceptor in the electron transport chain.</span></div>
+      <div class="row"><span class="tm">ATP</span><span class="df">~38 ATP molecules produced per glucose. Energy currency of the cell.</span></div>
+      <div class="row"><span class="tm">Location</span><span class="df">Cytoplasm (glycolysis) then mitochondria (Krebs cycle + oxidative phosphorylation).</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Uses of energy (ATP)</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Muscle contraction (movement)</li>
+        <li>Active transport</li>
+        <li>Protein synthesis</li>
+        <li>Cell division</li>
+        <li>Maintaining body temperature (endotherms)</li>
+        <li>Nerve impulse transmission</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="st">Anaerobic respiration</div>
+<div class="card c-red">
+  <span class="bdg b-red">Anaerobic respiration — without oxygen</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <h3 style="margin-bottom:8px">In animals and some bacteria</h3>
+      <div class="fbox" style="font-size:14px">Glucose → Lactic acid (+ small amount of ATP)</div>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-top:8px">Occurs in muscles during intense exercise when oxygen demand exceeds supply. Lactic acid accumulates → cramp. Muscle fatigue.</p>
+      <div class="info" style="margin-top:6px"><strong>Oxygen debt:</strong> After exercise, extra O₂ needed to oxidise lactic acid (→ CO₂ + water) and restore glycogen. This is why breathing remains elevated after exercise.</div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">In yeast (and some plants)</h3>
+      <div class="fbox" style="font-size:14px">Glucose → Ethanol + CO₂ (+ small amount of ATP)</div>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-top:8px">Called fermentation. Used in:
+        <br>• Bread-making: CO₂ makes dough rise
+        <br>• Brewing/wine-making: ethanol produced
+        <br>• Biofuel production
+      </p>
+      <div class="warn" style="margin-top:6px">Yeast is killed by high ethanol concentrations (limiting fermentation to ~15% alcohol). High temperatures also kill yeast.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;border:none;background:#f9f9f9">
+  <table>
+    <thead><tr><th></th><th>Aerobic</th><th>Anaerobic (animals)</th><th>Anaerobic (yeast)</th></tr></thead>
+    <tbody>
+      <tr><td>Oxygen needed?</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><td>Products</td><td>CO₂ + H₂O</td><td>Lactic acid</td><td>Ethanol + CO₂</td></tr>
+      <tr><td>ATP produced</td><td>~38 per glucose</td><td>~2 per glucose</td><td>~2 per glucose</td></tr>
+      <tr><td>Glucose breakdown</td><td>Complete</td><td>Partial</td><td>Partial</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="st">Respiration practical — measuring rate</div>
+<div class="card c-indigo">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Respirometer</h3>
+      <p style="font-size:13px;color:#444;line-height:1.6">Measures O₂ consumption. Container with organisms + KOH (absorbs CO₂ produced). Coloured fluid moves towards organisms as O₂ is absorbed and CO₂ removed. Rate = distance moved per unit time.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Investigating fermentation in yeast</h3>
+      <p style="font-size:13px;color:#444;line-height:1.6">Yeast + sugar solution in a sealed container. CO₂ production measured (bubble counter, gas syringe, or limewater). Variables: temperature, sugar concentration, sugar type.</p>
+    </div>
+  </div>
+</div>
+</div><!-- end ko6 -->
+
+<!-- ── SECTION 7: GAS EXCHANGE ── -->
+<div class="ko-section" id="ko7">
+<div class="topic-banner tb-sky">Topic 2g · Gas Exchange</div>
+
+<div class="st">Gas exchange in humans — the lungs</div>
+<div class="card c-sky">
+  <span class="bdg b-sky">Human gas exchange system</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="row"><span class="tm">Trachea</span><span class="df">Airway to lungs. Supported by C-shaped cartilage rings (prevent collapse). Lined with ciliated epithelium and mucus-secreting goblet cells.</span></div>
+      <div class="row"><span class="tm">Bronchi</span><span class="df">Two branches from trachea (one to each lung). Also have cartilage rings.</span></div>
+      <div class="row"><span class="tm">Bronchioles</span><span class="df">Smaller branches. No cartilage — smooth muscle allows them to narrow (bronchoconstriction in asthma).</span></div>
+      <div class="row"><span class="tm">Alveoli</span><span class="df">Air sacs at end of bronchioles. Site of gas exchange. ~700 million in human lungs.</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Alveoli — adaptations for gas exchange</h3>
+      <div class="row"><span class="tm">Large SA</span><span class="df">Millions of alveoli — total SA ~70 m² (size of a tennis court).</span></div>
+      <div class="row"><span class="tm">Thin walls</span><span class="df">One cell thick — short diffusion path for O₂ and CO₂.</span></div>
+      <div class="row"><span class="tm">Moist lining</span><span class="df">Gases dissolve before crossing — diffuse in solution.</span></div>
+      <div class="row"><span class="tm">Rich capillary network</span><span class="df">Blood flow maintains steep concentration gradient. Haemoglobin removes O₂ from plasma quickly.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Breathing — ventilation mechanism</div>
+<div class="card c-blue">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Inhalation (breathing in)</h3>
+      <ol style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>External intercostal muscles contract → ribs move up and out</li>
+        <li>Diaphragm contracts → flattens downward</li>
+        <li>Thorax volume increases</li>
+        <li>Pressure in lungs decreases below atmospheric</li>
+        <li>Air flows IN (high → low pressure)</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Exhalation (breathing out)</h3>
+      <ol style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Internal intercostal muscles contract / external relax → ribs move down and in</li>
+        <li>Diaphragm relaxes → domes upward</li>
+        <li>Thorax volume decreases</li>
+        <li>Pressure in lungs increases above atmospheric</li>
+        <li>Air flows OUT (high → low pressure)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="info">Inhaled air: ~21% O₂, ~0.04% CO₂, ~79% N₂. Exhaled air: ~16% O₂, ~4% CO₂, ~79% N₂. More CO₂, more water vapour, less O₂.</div>
+    <div class="amber-box">Limewater test for CO₂: clear → cloudy (milky). Carbon dioxide reacts with calcium hydroxide to form calcium carbonate (white precipitate).</div>
+  </div>
+</div>
+
+<div class="st">Gas exchange in plants</div>
+<div class="card c-green">
+  <span class="bdg b-green">Plants — gas exchange and transpiration</span>
+  <div class="g2" style="margin-top:8px">
+    <div>
+      <div class="row"><span class="tm">Stomata</span><span class="df">Pores on lower epidermis of leaf. Allow CO₂ in, O₂ and water vapour out. Each pore surrounded by two guard cells.</span></div>
+      <div class="row"><span class="tm">Guard cells</span><span class="df">Change shape with water content. Turgid → stomata open. Flaccid → stomata close. Open in light, close in dark (generally).</span></div>
+      <div class="row"><span class="tm">Spongy mesophyll</span><span class="df">Large air spaces — gas diffuses to all cells. High SA of cell surfaces for gas exchange.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Transpiration</span><span class="df">Loss of water vapour from aerial parts (mainly stomata). Essential for water uptake through roots.</span></div>
+      <div class="row"><span class="tm">Transpiration rate ↑</span><span class="df">Higher temperature; lower humidity; higher wind speed; higher light intensity (stomata open more).</span></div>
+      <div class="row"><span class="tm">Potometer</span><span class="df">Measures water uptake (≈ transpiration rate). Bubble moves along capillary. Distance moved per unit time = rate.</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:10px">In daylight, plants do both photosynthesis AND respiration. Net O₂ is produced (photosynthesis > respiration). At the compensation point (low light), O₂ produced = O₂ used. In darkness, only respiration — CO₂ released, O₂ absorbed.</div>
+</div>
+
+<div class="st">Gas exchange in fish and insects</div>
+<div class="card c-indigo">
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Fish — gills</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Gills have many thin lamellae — large SA</li>
+        <li>Countercurrent flow: blood flows opposite direction to water — maintains concentration gradient across entire gill surface</li>
+        <li>Thin gill lamellae — short diffusion distance</li>
+        <li>Water flows continuously over gills as fish swims</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Insects — tracheae</h3>
+      <ul style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Air enters through spiracles (pores in exoskeleton)</li>
+        <li>Tracheae branch into tracheoles reaching every cell</li>
+        <li>Gas diffuses directly to cells — no blood needed for gas transport</li>
+        <li>Spiracles can close — reduce water loss</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div><!-- end ko7 -->
+
+<div style="text-align:center;margin-top:24px">
+  <button class="ab" onclick="sp('sa')">Go to RAG Self-Assessment →</button>
+</div>
+</div><!-- end pg-ko -->
+
+<!-- ══════════════════════════ RAG SELF ASSESSMENT ══════════════ -->
+<div class="pg" id="pg-sa">
+<h1>RAG Self-Assessment</h1>
+<p class="subtitle">Rate every skill: <strong style="color:#16a34a">Green</strong> = confident · <strong style="color:#d97706">Amber</strong> = unsure · <strong style="color:#dc2626">Red</strong> = not yet learned. This feeds directly into your summary.</p>
+<div id="sa-wrap"></div>
+<div style="text-align:center;margin-top:20px">
+  <button class="ab" onclick="sp('dq')">Diagnostic Questions →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ DIAGNOSTIC ════════════════════════ -->
+<div class="pg" id="pg-dq">
+<h1>Diagnostic Questions</h1>
+<p class="subtitle">25 multiple-choice questions — one per key topic. Select your answer for instant feedback.</p>
+<div id="dq-wrap"></div>
+<div style="text-align:center;margin-top:20px">
+  <button class="ab" onclick="sp('fu')">Follow-Up Questions →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ FOLLOW-UP ═════════════════════════ -->
+<div class="pg" id="pg-fu">
+<h1>Follow-Up Questions</h1>
+<p class="subtitle">Extended-answer questions (3–6 marks). Write your answer, then reveal the model answer and self-rate.</p>
+<div id="fu-wrap"></div>
+<div style="text-align:center;margin-top:20px">
+  <button class="ab" onclick="bs();sp('sm')">View My Summary →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ SUMMARY ═══════════════════════════ -->
+<div class="pg" id="pg-sm">
+<h1>My Summary</h1>
+<p class="subtitle">Your personalised performance profile across all Unit 1 topics</p>
+<div id="sm-wrap"></div>
+</div>
+
+</div><!-- end app -->
+
+<script>
+/* ═══════════════ RAG SECTIONS ═══════════════ */
+var RAG=[
+  {id:'t1',label:'Topic 1 · Nature & Variety of Living Organisms',cls:'rh-green',skills:[
+    {id:'r1a',tx:'I can list all 8 characteristics of living organisms (MRS GREN) and explain each one.'},
+    {id:'r1b',tx:'I can describe the features of plants, animals, fungi, protoctists and bacteria, and give examples of each.'},
+    {id:'r1c',tx:'I can distinguish between eukaryotic and prokaryotic cells — features of each.'},
+    {id:'r1d',tx:'I can explain that viruses are not living organisms and describe their structure (protein coat + DNA/RNA).'},
+    {id:'r1e',tx:'I can name pathogens from each kingdom and the diseases they cause (Pneumococcus, Plasmodium, Influenza, Mucor).'},
+    {id:'r1f',tx:'I can explain the difference between excretion and egestion.'}
+  ]},
+  {id:'t2',label:'Topic 2a-b · Organisation & Cell Structure',cls:'rh-blue',skills:[
+    {id:'r2a',tx:'I can place the levels of organisation in the correct order: cell → tissue → organ → organ system → organism.'},
+    {id:'r2b',tx:'I can label animal and plant cell diagrams and state the function of each organelle.'},
+    {id:'r2c',tx:'I can list the structures found ONLY in plant cells (cell wall, chloroplasts, large vacuole) not in animal cells.'},
+    {id:'r2d',tx:'I can describe the adaptations of at least 5 specialised cells and link each adaptation to its function.'},
+    {id:'r2e',tx:'I can apply the magnification formula (magnification = image size ÷ actual size) and convert between mm and μm.'},
+    {id:'r2f',tx:'I can compare light and electron microscopes (magnification, resolution, use with living cells).'}
+  ]},
+  {id:'t3',label:'Topic 2c · Biological Molecules',cls:'rh-purple',skills:[
+    {id:'r3a',tx:'I can describe the structure and function of carbohydrates (glucose, starch, glycogen, cellulose).'},
+    {id:'r3b',tx:'I can describe how proteins are formed from amino acids and explain enzyme structure and the lock-and-key model.'},
+    {id:'r3c',tx:'I can explain the effects of temperature and pH on enzyme activity, including the meaning of denaturation.'},
+    {id:'r3d',tx:'I can describe food tests: iodine (starch), Benedict\'s (reducing sugar), Biuret (protein), emulsion (fat).'},
+    {id:'r3e',tx:'I can describe the structure and functions of lipids and distinguish between saturated and unsaturated fats.'}
+  ]},
+  {id:'t4',label:'Topic 2d · Movement into and out of Cells',cls:'rh-teal',skills:[
+    {id:'r4a',tx:'I can define diffusion and state the factors that affect its rate, including Fick\'s Law.'},
+    {id:'r4b',tx:'I can define osmosis precisely (water movement through selectively permeable membrane; water potential).'},
+    {id:'r4c',tx:'I can predict and explain the effects of placing cells in solutions of different concentrations (turgor, plasmolysis, crenation).'},
+    {id:'r4d',tx:'I can define active transport and explain how it differs from diffusion (energy, direction, carrier proteins).'},
+    {id:'r4e',tx:'I can give biological examples of each transport mechanism (diffusion, osmosis, active transport).'}
+  ]},
+  {id:'t5',label:'Topic 2e · Nutrition',cls:'rh-lime',skills:[
+    {id:'r5a',tx:'I can write and explain the equation for photosynthesis, including reactants, products and conditions needed.'},
+    {id:'r5b',tx:'I can describe how light intensity, CO₂ concentration and temperature act as limiting factors of photosynthesis.'},
+    {id:'r5c',tx:'I can describe leaf adaptations for photosynthesis.'},
+    {id:'r5d',tx:'I can name digestive enzymes, their substrates, products, and where they are produced and act.'},
+    {id:'r5e',tx:'I can explain the role of bile (emulsification and neutralisation) and where it is made, stored and released.'},
+    {id:'r5f',tx:'I can describe adaptations of villi for absorption and state what is absorbed via capillaries vs lacteals.'},
+    {id:'r5g',tx:'I can state the roles of carbohydrates, proteins, fats, vitamins, minerals, water and fibre in the diet.'}
+  ]},
+  {id:'t6',label:'Topic 2f · Respiration',cls:'rh-amber',skills:[
+    {id:'r6a',tx:'I can write the equation for aerobic respiration and state where it occurs (cytoplasm and mitochondria).'},
+    {id:'r6b',tx:'I can write the equations for anaerobic respiration in animals (lactic acid) and yeast (ethanol + CO₂).'},
+    {id:'r6c',tx:'I can compare aerobic and anaerobic respiration in terms of ATP yield, products, and oxygen requirement.'},
+    {id:'r6d',tx:'I can explain oxygen debt — what causes it and how it is repaid.'},
+    {id:'r6e',tx:'I can describe uses of energy (ATP) in living organisms.'},
+    {id:'r6f',tx:'I can describe how to investigate the rate of respiration/fermentation (respirometer, CO₂ production, yeast experiment).'}
+  ]},
+  {id:'t7',label:'Topic 2g · Gas Exchange',cls:'rh-sky',skills:[
+    {id:'r7a',tx:'I can label the human gas exchange system and state the function of each structure.'},
+    {id:'r7b',tx:'I can describe the adaptations of alveoli for efficient gas exchange (SA, thickness, moisture, blood supply).'},
+    {id:'r7c',tx:'I can describe the mechanism of breathing in and out (intercostal muscles, diaphragm, pressure changes).'},
+    {id:'r7d',tx:'I can describe gas exchange in plants (stomata, guard cells, spongy mesophyll) and explain transpiration.'},
+    {id:'r7e',tx:'I can describe gas exchange in fish (gills, countercurrent flow) and insects (tracheae, spiracles).'},
+    {id:'r7f',tx:'I can explain the effect of environmental conditions on transpiration rate and how to measure it with a potometer.'}
+  ]}
+];
+
+/* ═══════════════ DIAGNOSTIC QUESTIONS ═══════════════ */
+var DQ=[
+  {id:'d1',tp:'Nature of Living Organisms',
+   q:'Which of the following is NOT a characteristic of all living organisms?',
+   os:['Respiration','Locomotion (moving the whole body from place to place)','Excretion','Nutrition'],
+   c:1,ex:'Locomotion (moving the whole body) is NOT required — plants grow towards light but don\'t locomote. All living organisms show movement (internal or external), but not necessarily whole-body locomotion. The characteristics are MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition (+ control of internal conditions).'},
+  {id:'d2',tp:'Variety of Living Organisms',
+   q:'Which kingdom has cells with chitin cell walls and obtains nutrition by saprotrophic feeding?',
+   os:['Plants','Bacteria','Fungi','Protoctists'],
+   c:2,ex:'Fungi have cell walls made of chitin (not cellulose like plants). They are saprotrophic — secreting enzymes onto dead organic matter and absorbing the digested products. Examples include Mucor (mould) and yeast.'},
+  {id:'d3',tp:'Prokaryotic vs Eukaryotic',
+   q:'Which feature is found in prokaryotic cells but NOT in eukaryotic cells?',
+   os:['Ribosomes','Circular DNA in a nucleoid region (no true nucleus)','Cell membrane','Cytoplasm'],
+   c:1,ex:'Prokaryotes (bacteria) have circular DNA in a nucleoid region — no membrane-bound nucleus. They still have ribosomes (smaller 70S type), cell membrane and cytoplasm. Eukaryotes have linear DNA enclosed in a true membrane-bound nucleus.'},
+  {id:'d4',tp:'Cell Structure',
+   q:'Which structures are found in plant cells but NOT in animal cells?',
+   os:['Mitochondria, ribosomes, nucleus','Cell wall, chloroplasts, large permanent vacuole','Cell membrane, Golgi apparatus, smooth ER','Nucleus, ribosomes, cell membrane'],
+   c:1,ex:'Plant cells have three structures animal cells lack: (1) cellulose cell wall, (2) chloroplasts (site of photosynthesis), and (3) a large permanent central vacuole. Both cell types have mitochondria, ribosomes, nucleus, cell membrane and Golgi.'},
+  {id:'d5',tp:'Specialised Cells',
+   q:'A red blood cell has no nucleus. How does this adaptation help it function?',
+   os:['It can divide more quickly','It allows more space for haemoglobin, enabling more oxygen to be carried','It means it can pass through smaller vessels','It prevents it from being destroyed by the immune system'],
+   c:1,ex:'The absence of a nucleus means there is more space inside the red blood cell for haemoglobin, the protein that binds and carries oxygen. This increases oxygen-carrying capacity. The biconcave shape also increases surface area for oxygen exchange.'},
+  {id:'d6',tp:'Microscopy',
+   q:'A cell measures 0.05 mm when viewed under a microscope at ×500 magnification. What is the actual size of the cell?',
+   os:['0.0001 mm','25 mm','25000 mm','0.1 μm'],
+   c:0,ex:'Actual size = image size ÷ magnification = 0.05 ÷ 500 = 0.0001 mm. Converting: 0.0001 mm = 0.1 μm. Check: magnification × actual size = 500 × 0.0001 = 0.05 mm. ✓'},
+  {id:'d7',tp:'Biological Molecules',
+   q:'Which food test and result correctly identifies starch?',
+   os:['Benedict\'s solution → brick red precipitate','Iodine solution → blue-black colour','Biuret reagent → purple colour','Ethanol then water → white emulsion'],
+   c:1,ex:'Iodine solution turns blue-black in the presence of starch. Benedict\'s tests for reducing sugars (brick red = positive). Biuret tests for proteins (purple = positive). The emulsion test identifies lipids.'},
+  {id:'d8',tp:'Enzymes',
+   q:'An enzyme\'s activity decreases at pH 2 and at pH 11. At pH 7 it works optimally. What explains the decrease at pH 11?',
+   os:['Insufficient substrate molecules','The enzyme is too cold','The active site is permanently denatured — ionic bonds broken by high pH change the active site shape','Substrate molecules become too large to fit the active site'],
+   c:2,ex:'At extreme pH (too high or too low from the optimum), ionic bonds holding the protein\'s tertiary structure are disrupted. This changes the shape of the active site so the substrate can no longer bind — the enzyme is denatured. This is permanent.'},
+  {id:'d9',tp:'Diffusion',
+   q:'Which factor would INCREASE the rate of diffusion across a cell membrane?',
+   os:['Reducing the surface area of the membrane','Increasing the thickness of the membrane','Decreasing the concentration gradient','Increasing the temperature'],
+   c:3,ex:'Higher temperature → particles have more kinetic energy → move faster → more frequent collisions → faster diffusion. Rate ∝ (SA × concentration gradient) ÷ thickness. Increasing SA, increasing the gradient, or decreasing membrane thickness also increase rate.'},
+  {id:'d10',tp:'Osmosis',
+   q:'A plant cell is placed in a concentrated salt solution. What will happen and why?',
+   os:['The cell will take in water and become turgid','Water will leave the cell by osmosis (high water potential to low water potential) — cell becomes plasmolysed','The cell will burst due to increased pressure','No change — water potential inside and outside is equal'],
+   c:1,ex:'The concentrated salt solution has a lower water potential than the cell\'s cytoplasm. Water moves by osmosis from higher water potential (inside cell) to lower water potential (outside). The cell loses water → vacuole shrinks → cell membrane pulls away from cell wall = plasmolysis.'},
+  {id:'d11',tp:'Active Transport',
+   q:'Root hair cells absorb nitrate ions from the soil even when the soil nitrate concentration is LOWER than inside the root. Which process is responsible and why?',
+   os:['Diffusion — nitrate moves down its concentration gradient','Osmosis — water carries nitrate into the cell','Active transport — requires ATP energy to move nitrate against its concentration gradient','Facilitated diffusion — nitrate moves through protein channels without energy'],
+   c:2,ex:'Active transport moves substances AGAINST their concentration gradient (from low to high concentration), requiring energy (ATP) from respiration and specific carrier proteins in the cell membrane. This allows root hair cells to accumulate minerals from dilute soil solutions.'},
+  {id:'d12',tp:'Photosynthesis',
+   q:'A plant is placed in conditions of high light intensity and high temperature but growth is still limited. Which factor is most likely limiting photosynthesis?',
+   os:['Light intensity','Temperature','CO₂ concentration','Oxygen concentration'],
+   c:2,ex:'If both light and temperature are high (not limiting), the only remaining common limiting factor is CO₂ concentration. CO₂ is used directly in the Calvin cycle to fix carbon into glucose. Increasing CO₂ supply would increase the rate in this scenario.'},
+  {id:'d13',tp:'Photosynthesis equation',
+   q:'Which equation correctly represents photosynthesis?',
+   os:['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy','6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light energy needed)','6CO₂ + 6O₂ → C₆H₁₂O₆ + 6H₂O','C₆H₁₂O₆ → 6CO₂ + 6H₂O'],
+   c:1,ex:'Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (requires light energy and chlorophyll). Carbon dioxide and water are the reactants; glucose and oxygen are the products. Option A is aerobic respiration (the reverse reaction).'},
+  {id:'d14',tp:'Digestion — enzymes',
+   q:'Which enzyme breaks down proteins and where is it produced?',
+   os:['Amylase — produced in salivary glands and pancreas','Lipase — produced in the pancreas','Protease (pepsin) — produced in the stomach; also pancreatic protease from pancreas','Maltase — produced in the small intestine'],
+   c:2,ex:'Proteases break proteins into peptides and amino acids. Pepsin is produced in the stomach (works at pH 2). The pancreas produces further proteases that work in the duodenum at pH 7-8. Amylase breaks starch; lipase breaks fats.'},
+  {id:'d15',tp:'Digestion — bile',
+   q:'What is the role of bile in digestion?',
+   os:['Bile chemically digests fats using enzymes','Bile emulsifies fats into smaller droplets and neutralises stomach acid — it is not an enzyme','Bile produces lactic acid to kill bacteria','Bile absorbs amino acids into the bloodstream'],
+   c:1,ex:'Bile is not an enzyme — it does not break chemical bonds. It emulsifies fat: breaks large fat droplets into smaller ones, increasing surface area for lipase to act on. It also neutralises the acidic chyme from the stomach (bile is alkaline, pH ~8), providing the optimum pH for pancreatic enzymes.'},
+  {id:'d16',tp:'Nutrition — villi',
+   q:'Fatty acids and glycerol are absorbed differently from glucose. How?',
+   os:['Both are absorbed into blood capillaries by active transport','Glucose enters lacteals; fatty acids enter blood capillaries','Fatty acids and glycerol enter lacteals (lymph vessels); glucose and amino acids enter blood capillaries','Both enter lacteals and are then transported in blood'],
+   c:2,ex:'Glucose and amino acids are water-soluble so they are absorbed into blood capillaries by active transport/facilitated diffusion. Fatty acids and glycerol are lipid-soluble — they are absorbed into epithelial cells, reassembled into triglycerides, and pass into lacteals (lymph capillaries) as chylomicrons.'},
+  {id:'d17',tp:'Aerobic Respiration',
+   q:'Which correctly states where aerobic respiration occurs in eukaryotic cells?',
+   os:['Entirely in the nucleus','Glycolysis in the cytoplasm; Krebs cycle and oxidative phosphorylation in the mitochondria','Entirely in the mitochondria','Entirely in the cytoplasm'],
+   c:1,ex:'Aerobic respiration has two main stages: glycolysis (breakdown of glucose to pyruvate) occurs in the cytoplasm and produces a small amount of ATP; then pyruvate enters the mitochondria for the Krebs cycle and oxidative phosphorylation (electron transport chain), producing the majority of ATP.'},
+  {id:'d18',tp:'Anaerobic Respiration',
+   q:'A runner completes a sprint and continues breathing heavily for several minutes afterward. Why?',
+   os:['The muscles continue producing energy after exercise','The extra oxygen repays the oxygen debt — oxidising lactic acid produced during anaerobic respiration','The runner is cooling down and breathing removes heat','Excess glucose must be removed from the blood'],
+   c:1,ex:'During intense exercise, anaerobic respiration occurs, producing lactic acid. This lactic acid accumulates as an oxygen debt. After exercise, elevated breathing provides extra O₂ to oxidise lactic acid → CO₂ + water, and to restore glycogen stores. This is why breathing rate stays elevated post-exercise.'},
+  {id:'d19',tp:'Anaerobic — yeast',
+   q:'Yeast is used in bread-making. Which product of anaerobic respiration in yeast causes bread to rise?',
+   os:['Lactic acid','Ethanol','Carbon dioxide','Water'],
+   c:2,ex:'Yeast respires anaerobically: glucose → ethanol + CO₂. The CO₂ gas produced forms bubbles trapped in the dough, causing it to rise. The oven kills the yeast and evaporates the ethanol during baking. Lactic acid is produced by animal cells and some bacteria, not yeast.'},
+  {id:'d20',tp:'Human Gas Exchange',
+   q:'Which feature of alveoli is MOST important for maintaining an efficient diffusion gradient for oxygen?',
+   os:['The moist lining of the alveoli','The thin alveolar walls','The rich capillary network (continuous blood flow) which removes O₂ quickly','The large surface area of all the alveoli combined'],
+   c:2,ex:'While all features contribute, the rich capillary network is crucial for maintaining the concentration gradient — blood continuously flows past, removing O₂ as fast as it diffuses in (haemoglobin binds O₂, keeping plasma O₂ concentration low). This steep gradient drives rapid diffusion. All four features work together, but maintaining the gradient is the key driving force.'},
+  {id:'d21',tp:'Breathing Mechanism',
+   q:'What happens to the volume of the thorax during inhalation?',
+   os:['It decreases — diaphragm and intercostals relax','It stays the same','It increases — diaphragm contracts and flattens; external intercostals contract pulling ribs up and out','It decreases — air pressure increases'],
+   c:2,ex:'Inhalation: diaphragm contracts (flattens downward) and external intercostal muscles contract (ribs move up and out) → thorax volume increases → pressure falls below atmospheric → air rushes in. Exhalation is the reverse.'},
+  {id:'d22',tp:'Plant Gas Exchange',
+   q:'Stomata close during drought. What is the immediate consequence for photosynthesis?',
+   os:['Photosynthesis increases because water is conserved','Photosynthesis rate decreases because CO₂ cannot enter the leaf','Photosynthesis is unaffected — CO₂ can enter through the epidermis','Oxygen cannot leave — this speeds up respiration'],
+   c:1,ex:'CO₂ enters leaves mainly through stomata. When stomata close to prevent water loss (during drought), CO₂ supply is restricted. This limits photosynthesis because CO₂ is a reactant. Less glucose is produced even if light and temperature are suitable.'},
+  {id:'d23',tp:'Transpiration',
+   q:'A potometer is used to measure transpiration rate. On a windy day compared to a still day, the air bubble moves:',
+   os:['More slowly — wind cools the leaf','More quickly — wind removes water vapour from around stomata, maintaining a steeper concentration gradient','At the same rate — wind does not affect transpiration','More slowly — stomata close in wind'],
+   c:1,ex:'Wind removes water vapour from the air around stomata, maintaining a steep water vapour concentration gradient between inside the leaf (high) and outside (low). This drives faster transpiration. More water is lost → water moves through xylem faster → air bubble moves more quickly in the potometer.'},
+  {id:'d24',tp:'Fish Gas Exchange',
+   q:'Why is countercurrent flow in fish gills more efficient than parallel flow would be?',
+   os:['Countercurrent flow means water moves faster over the gills','In countercurrent flow, blood and water always have a concentration difference across the entire gill surface, maximising diffusion throughout','Countercurrent flow increases the temperature of the water','Countercurrent means blood and water flow in the same direction'],
+   c:1,ex:'In countercurrent flow, blood flows in the opposite direction to water. This means wherever you are on the gill surface, blood always has a lower O₂ concentration than the water passing by. A diffusion gradient is maintained across the entire length. In parallel flow, blood and water reach equilibrium early — no further diffusion occurs for the rest of the gill.'},
+  {id:'d25',tp:'Comparing Respiration and Photosynthesis',
+   q:'A plant is kept in bright light all day. Which statement about gas exchange is correct?',
+   os:['The plant only photosynthesises — no respiration occurs in light','The plant only respires — photosynthesis only occurs in darkness','Both photosynthesis and respiration occur simultaneously; if rate of photosynthesis > rate of respiration, net O₂ is released','The plant absorbs both O₂ and CO₂ equally in bright light'],
+   c:2,ex:'Plants respire continuously (day and night). In bright light, photosynthesis also occurs. If the rate of photosynthesis exceeds the rate of respiration, there is a net uptake of CO₂ and a net release of O₂. At the compensation point (low light), the two rates are equal and no net gas exchange occurs.'}
+];
+
+/* ═══════════════ FOLLOW-UP QUESTIONS ═══════════════ */
+var FU=[
+  {id:'f1',tp:'Nature & Variety',
+   q:'Compare the structure of a bacterial cell with a plant cell. State THREE differences and explain why bacteria are classified as prokaryotes. (5 marks)',
+   model:'Differences: (1) Bacteria have no true nucleus — DNA is circular and in a nucleoid region; plant cells have a membrane-bound nucleus with linear DNA. (2) Bacteria have no membrane-bound organelles (e.g. no mitochondria, no chloroplasts); plant cells have mitochondria, chloroplasts, Golgi etc. (3) Bacterial cell walls are NOT made of cellulose; plant cell walls are cellulose. Also: bacteria are much smaller; bacteria may have plasmids and flagella. Prokaryotic classification: cells that lack a membrane-bound nucleus and have no membrane-bound organelles are classified as prokaryotes. Their genetic material (circular DNA) is in the cytoplasm.'},
+  {id:'f2',tp:'Enzymes',
+   q:'Explain what happens to enzyme activity when temperature rises above the optimum. Include what happens to the active site. (4 marks)',
+   model:'As temperature rises above the optimum, the enzyme\'s rate of reaction decreases. The high temperature causes the bonds (hydrogen bonds and ionic bonds) holding the enzyme\'s tertiary structure to break/weaken. This changes the shape of the active site — the substrate can no longer fit into the active site (lock and key model). The enzyme is said to be denatured. Denaturation is irreversible — cooling the enzyme does not restore its activity. The rate of reaction eventually falls to zero as all enzyme molecules are denatured.'},
+  {id:'f3',tp:'Movement into Cells',
+   q:'A student places a piece of potato chip (mass 5 g) into a concentrated sucrose solution for 30 minutes. Describe and explain what happens to the mass of the potato chip. (5 marks)',
+   model:'The mass of the potato chip decreases. The concentrated sucrose solution has a lower water potential than the cytoplasm of the potato cells. Water moves out of the potato cells by osmosis, through the selectively permeable cell membranes, from the region of higher water potential (inside cells) to the region of lower water potential (concentrated sucrose solution). As water leaves the cells, the cells lose volume and become flaccid. The vacuole shrinks. In extreme cases, plasmolysis occurs (cell membrane pulls away from cell wall). The overall mass decreases because water has left the potato. To quantify: % change in mass = (final − initial) ÷ initial × 100.'},
+  {id:'f4',tp:'Photosynthesis',
+   q:'Describe an experiment to investigate the effect of light intensity on the rate of photosynthesis in water plant (Elodea). (6 marks)',
+   model:'1. Set up Elodea in a boiling tube of water + sodium hydrogen carbonate solution (provides CO₂). 2. Place a light source at a measured distance (e.g. 10 cm) from the plant. 3. Count the number of bubbles of O₂ produced per minute (dependent variable). 4. Repeat at different distances (20 cm, 30 cm, 40 cm, 50 cm) — light intensity is inversely proportional to distance². 5. Control variables: temperature (water bath at constant temp), CO₂ concentration (same NaHCO₃ concentration), same plant. 6. Record results in a table; repeat 3 times and calculate mean; plot graph of bubble count vs light intensity. Expected result: as light intensity increases, bubble rate increases, but eventually plateaus (another factor becomes limiting, e.g. CO₂).'},
+  {id:'f5',tp:'Gas Exchange',
+   q:'Explain how the human breathing system is adapted to allow efficient gas exchange at the alveoli. (5 marks)',
+   model:'Efficient gas exchange at alveoli involves: (1) Large surface area — millions of alveoli in each lung, total SA ~70 m², maximising area for diffusion. (2) Thin walls — alveolar wall and capillary wall each one cell thick, giving a very short diffusion distance (~0.5 μm) for O₂ and CO₂. (3) Moist lining — gases dissolve in the film of moisture before diffusing across, as gas exchange must occur in solution. (4) Rich capillary network — maintains a steep concentration gradient: blood continuously removes O₂ (haemoglobin binds it) and brings CO₂; this ensures the gradient is maintained across the entire surface. (5) Ventilation mechanism — breathing continuously refreshes air in alveoli, maintaining high O₂ and low CO₂ concentration on the air side.'},
+  {id:'f6',tp:'Respiration',
+   q:'Explain why yeast can be used to make both bread and alcoholic drinks, referring to anaerobic respiration. Include the balanced equation. (4 marks)',
+   model:'Yeast undergoes anaerobic respiration (fermentation) when oxygen is absent or in short supply: Glucose → Ethanol + Carbon dioxide (C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂). In bread-making: the CO₂ produced forms bubbles in the dough, causing it to rise (giving bread its light texture). The ethanol evaporates during baking. In brewing/wine-making: the ethanol produced is the alcohol in the drink. The CO₂ also produces the fizz in some drinks. In both cases, yeast is mixed with glucose/sugar and kept without oxygen (or with limited oxygen). High temperatures or high ethanol concentration (>15%) will kill the yeast, stopping fermentation.'},
+  {id:'f7',tp:'Digestion',
+   q:'Describe the journey of a piece of bread from the mouth to absorption of glucose into the blood. Include the names of enzymes, organs and products. (6 marks)',
+   model:'Mouth: teeth mechanically break up bread (starch). Salivary amylase begins digesting starch → maltose. Bolus swallowed. Oesophagus: peristalsis moves food to stomach — no digestion. Stomach: HCl denatures salivary amylase; no further starch digestion. Chyme produced. Small intestine — duodenum: bile neutralises acid; pancreatic amylase continues starch → maltose digestion. Ileum: maltase on villi surface cleaves maltose → 2 glucose molecules. Absorption: glucose absorbed across the villi epithelium (one cell thick; microvilli increase SA) via active transport and facilitated diffusion into blood capillaries in the villus → hepatic portal vein → liver → general circulation.'}
+];
+
+/* ═══════════ STATE ═══════════ */
+var ragScores={}, ds={}, fu_self={};
+
+/* ═══════════ NAVIGATION ═══════════ */
+function sp(id){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on')});
+  document.getElementById('pg-'+id).classList.add('on');
+  var m={ko:0,sa:1,dq:2,fu:3,sm:4};
+  document.querySelectorAll('.nb')[m[id]].classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function showKO(id){
+  document.querySelectorAll('.ko-section').forEach(function(s){s.classList.remove('on')});
+  document.querySelectorAll('.snb').forEach(function(b){b.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  // find and activate the corresponding button
+  document.querySelectorAll('.snb').forEach(function(b,i){
+    var ids=['ko1','ko2','ko3','ko4','ko5','ko6','ko7'];
+    if(b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(id)!==-1) b.classList.add('on');
+  });
+  window.scrollTo(0,80);
+}
+
+/* ═══════════ SELF ASSESSMENT ═══════════ */
+function bSA(){
+  var c=document.getElementById('sa-wrap');c.innerHTML='';
+  RAG.forEach(function(sec){
+    var wrap=document.createElement('div');wrap.className='rag-section';
+    var head=document.createElement('div');head.className='rag-header '+sec.cls;head.textContent=sec.label;
+    var body=document.createElement('div');body.className='rag-body';
+    sec.skills.forEach(function(sk){
+      var row=document.createElement('div');row.className='rag-row';
+      row.innerHTML='<span class="rag-skill">'+sk.tx+'</span>'
+        +'<div class="rag-btns">'
+        +'<button class="rb2" onclick="setRAG(\''+sk.id+'\',\'g\',this)" title="Confident">G</button>'
+        +'<button class="rb2" onclick="setRAG(\''+sk.id+'\',\'a\',this)" title="Unsure">A</button>'
+        +'<button class="rb2" onclick="setRAG(\''+sk.id+'\',\'r\',this)" title="Not yet">R</button>'
+        +'</div>';
+      body.appendChild(row);
+    });
+    wrap.appendChild(head);wrap.appendChild(body);
+    c.appendChild(wrap);
+  });
+}
+
+function setRAG(id,v,btn){
+  ragScores[id]=v;
+  btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('rg','ra','rr')});
+  btn.classList.add(v==='g'?'rg':v==='a'?'ra':'rr');
+}
+
+/* ═══════════ DIAGNOSTIC ═══════════ */
+function bDQ(){
+  var c=document.getElementById('dq-wrap');c.innerHTML='';
+  DQ.forEach(function(q,i){
+    var d=document.createElement('div');d.className='qb';
+    var h='<p style="font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">'+q.tp+' · Q'+(i+1)+' of '+DQ.length+'</p>'
+      +'<p class="qt">'+q.q+'</p>';
+    q.os.forEach(function(o,j){
+      h+='<button class="ob" onclick="chkD(\''+q.id+'\','+j+','+q.c+',this,\'fb-'+q.id+'\')">'+String.fromCharCode(65+j)+') '+o+'</button>';
+    });
+    h+='<div class="fb" id="fb-'+q.id+'"></div>';
+    d.innerHTML=h;c.appendChild(d);
+  });
+}
+
+function chkD(qid,ch,co,btn,fbid){
+  btn.parentElement.querySelectorAll('.ob').forEach(function(b){b.disabled=true});
+  var fb=document.getElementById(fbid);fb.classList.add('on');
+  var q=DQ.filter(function(x){return x.id===qid})[0];
+  if(ch===co){
+    btn.classList.add('oc');fb.className='fb on fbc';
+    fb.innerHTML='<strong>Correct!</strong> '+q.ex;ds[qid]=true;
+  } else {
+    btn.classList.add('ow');
+    btn.parentElement.querySelectorAll('.ob')[co].classList.add('orc');
+    fb.className='fb on fbw';
+    fb.innerHTML='<strong>Incorrect.</strong> '+q.ex;ds[qid]=false;
+  }
+}
+
+/* ═══════════ FOLLOW-UP ═══════════ */
+function bFU(){
+  var c=document.getElementById('fu-wrap');c.innerHTML='';
+  FU.forEach(function(q,i){
+    var d=document.createElement('div');d.className='card';d.style.marginBottom='16px';
+    d.innerHTML='<p style="font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">'+q.tp+' · Q'+(i+1)+' of '+FU.length+'</p>'
+      +'<p style="font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.55;color:#1a1a1a">'+q.q+'</p>'
+      +'<p style="font-size:13px;color:#666;margin-bottom:8px">Write your full answer on paper, then reveal the model answer below.</p>'
+      +'<div id="ma-'+q.id+'" style="display:none;background:#f9f9f9;border-left:4px solid #22c55e;border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:#444;line-height:1.7;margin-bottom:10px"><strong>Model answer:</strong><br>'+q.model+'</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      +'<button class="ckb" onclick="toggleMA(\'ma-'+q.id+'\',this)">Show model answer</button>'
+      +'<span style="font-size:13px;color:#666;margin-left:4px">Self-rate:</span>'
+      +'<button class="sb" onclick="setFU(\''+q.id+'\',\'g\',this)">✓ Got most of it</button>'
+      +'<button class="sb" onclick="setFU(\''+q.id+'\',\'a\',this)">~ Got some of it</button>'
+      +'<button class="sb" onclick="setFU(\''+q.id+'\',\'r\',this)">✗ Missed most</button>'
+      +'</div>';
+    c.appendChild(d);
+  });
+}
+
+function toggleMA(id,btn){
+  var el=document.getElementById(id);
+  if(el.style.display==='none'){el.style.display='block';btn.textContent='Hide model answer';}
+  else{el.style.display='none';btn.textContent='Show model answer';}
+}
+
+function setFU(id,v,btn){
+  fu_self[id]=v;
+  btn.parentElement.querySelectorAll('.sb').forEach(function(b){b.className='sb'});
+  btn.classList.add(v==='g'?'sg':v==='a'?'sam':'sr');
+}
+
+/* ═══════════ SUMMARY ═══════════ */
+function bs(){
+  var dT=DQ.length;
+  var dR=Object.values(ds).filter(function(v){return v}).length;
+  var fuG=Object.values(fu_self).filter(function(v){return v==='g'}).length;
+  var fuA=Object.values(fu_self).filter(function(v){return v==='a'}).length;
+  var fuR=Object.values(fu_self).filter(function(v){return v==='r'}).length;
+  var allRAG=Object.values(ragScores);
+  var totG=allRAG.filter(function(v){return v==='g'}).length;
+  var totA=allRAG.filter(function(v){return v==='a'}).length;
+  var totR=allRAG.filter(function(v){return v==='r'}).length;
+  var totSkills=0;RAG.forEach(function(s){totSkills+=s.skills.length});
+  var pct=Math.round(dR/dT*100);
+  var col=pct>=70?'#166534':pct>=50?'#92400e':'#991b1b';
+  var bg=pct>=70?'#dcfce7':pct>=50?'#fef3c7':'#fee2e2';
+  var lbl=pct>=70?'Strong — keep polishing the detail.':pct>=50?'Good progress — focus on amber/red areas.':'Needs significant revision — work through the KO section by section.';
+
+  /* topic-by-topic */
+  var topicMap=[
+    {lb:'Topic 1 · Nature & Variety of Living Organisms',skills:['r1a','r1b','r1c','r1d','r1e','r1f'],di:['d1','d2','d3'],fu:[]},
+    {lb:'Topic 2a-b · Cell Structure & Organisation',skills:['r2a','r2b','r2c','r2d','r2e','r2f'],di:['d4','d5','d6'],fu:['f1']},
+    {lb:'Topic 2c · Biological Molecules & Enzymes',skills:['r3a','r3b','r3c','r3d','r3e'],di:['d7','d8'],fu:['f2']},
+    {lb:'Topic 2d · Movement into/out of Cells',skills:['r4a','r4b','r4c','r4d','r4e'],di:['d9','d10','d11'],fu:['f3']},
+    {lb:'Topic 2e · Nutrition',skills:['r5a','r5b','r5c','r5d','r5e','r5f','r5g'],di:['d12','d13','d14','d15','d16'],fu:['f4','f7']},
+    {lb:'Topic 2f · Respiration',skills:['r6a','r6b','r6c','r6d','r6e','r6f'],di:['d17','d18','d19','d25'],fu:['f6']},
+    {lb:'Topic 2g · Gas Exchange',skills:['r7a','r7b','r7c','r7d','r7e','r7f'],di:['d20','d21','d22','d23','d24'],fu:['f5']}
+  ];
+
+  var rows='';var strong=[];var weak=[];var developing=[];
+  topicMap.forEach(function(t){
+    var seen={};var qr=[];
+    t.di.forEach(function(id){if(!seen[id]&&ds[id]!==undefined){seen[id]=1;qr.push(ds[id])}});
+    var sv=t.skills.map(function(id){return ragScores[id]}).filter(Boolean);
+    var ragG=sv.filter(function(v){return v==='g'}).length;
+    var ragR=sv.filter(function(v){return v==='r'}).length;
+    var ragA=sv.filter(function(v){return v==='a'}).length;
+    var qp=qr.length?qr.filter(function(v){return v}).length/qr.length:null;
+    var st,pc;
+    if(qp!==null){
+      if(qp>=0.75){st='Strong';pc='pig';}
+      else if(qp>=0.5){st='Developing';pc='pia';}
+      else{st='Needs work';pc='pir';}
+    } else if(ragG===t.skills.length){st='Self-confident';pc='pig';}
+    else if(ragR>0){st='Needs work';pc='pir';}
+    else if(ragA>0){st='Developing';pc='pia';}
+    else{st='Not assessed';pc='pia';}
+    var pctBar=qp!==null?Math.round(qp*100):(ragG/t.skills.length*100);
+    var barCol=st==='Strong'||st==='Self-confident'?'#22c55e':st==='Developing'?'#f59e0b':'#ef4444';
+    rows+='<div class="tr2">'
+      +'<div style="flex:1;min-width:180px"><div style="font-size:14px;margin-bottom:3px">'+t.lb+'</div>'
+      +(sv.length?'<div style="font-size:11px;color:#888">RAG: '+ragG+'G / '+ragA+'A / '+ragR+'R of '+t.skills.length+' skills</div>':'')
+      +'</div>'
+      +'<span class="pill '+pc+'">'+st+'</span></div>';
+    if(st==='Strong'||st==='Self-confident')strong.push(t.lb);
+    else if(st==='Developing')developing.push(t.lb);
+    if(st==='Needs work')weak.push(t.lb);
+  });
+
+  var html='';
+  /* top stats */
+  html+='<div class="g3" style="margin-bottom:16px">'
+    +'<div class="stat-card"><div class="stat-label">MCQ correct</div><div class="stat-val">'+dR+'/'+dT+'</div></div>'
+    +'<div class="stat-card"><div class="stat-label">MCQ score</div><div class="stat-val" style="color:'+col+'">'+pct+'%</div></div>'
+    +'<div class="stat-card" style="background:'+bg+'"><div class="stat-label">Verdict</div><div style="font-size:12px;font-weight:700;color:'+col+';margin-top:6px;line-height:1.4">'+lbl+'</div></div>'
+    +'</div>';
+
+  /* RAG summary */
+  html+='<div class="g3" style="margin-bottom:16px">'
+    +'<div class="stat-card"><div class="stat-label">Skills rated</div><div class="stat-val">'+allRAG.length+'/'+totSkills+'</div>'
+    +'<div class="progress-wrap" style="margin-top:6px"><div class="progress-bar" style="width:'+Math.round(allRAG.length/totSkills*100)+'%;background:#3b82f6"></div></div></div>'
+    +'<div class="stat-card"><div class="stat-label">RAG overview</div><div style="margin-top:6px">'
+    +'<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">'
+    +'<span class="pill pig">'+totG+' confident</span>'
+    +'<span class="pill pia">'+totA+' unsure</span>'
+    +'<span class="pill pir">'+totR+' not yet</span>'
+    +'</div></div></div>'
+    +'<div class="stat-card"><div class="stat-label">Follow-up Qs</div><div style="margin-top:6px">'
+    +'<span class="pill pig" style="display:block;margin-bottom:4px;text-align:center">'+fuG+' got it</span>'
+    +'<span class="pill pia" style="display:block;margin-bottom:4px;text-align:center">'+fuA+' partly</span>'
+    +'<span class="pill pir" style="display:block;text-align:center">'+fuR+' missed</span>'
+    +'</div></div>'
+    +'</div>';
+
+  /* topic breakdown */
+  html+='<div class="st" style="font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px">Topic-by-topic breakdown</div>'
+    +'<div class="card">'+rows+'</div>';
+
+  if(strong.length){html+='<div class="card c-green" style="margin-top:12px"><h3 style="color:#166534;margin-bottom:6px">✓ Topics you know well</h3><p style="font-size:13px;color:#444;line-height:1.7">'+strong.join('<br>')+'</p></div>';}
+  if(developing.length){html+='<div class="card c-amber" style="margin-top:12px"><h3 style="color:#92400e;margin-bottom:6px">~ Topics to consolidate</h3><p style="font-size:13px;color:#444;line-height:1.7">'+developing.join('<br>')+'</p></div>';}
+  if(weak.length){
+    html+='<div class="card c-red" style="margin-top:12px"><h3 style="color:#991b1b;margin-bottom:6px">✗ Priority topics to revise</h3>'
+      +'<p style="font-size:13px;color:#444;line-height:1.7">'+weak.join('<br>')+'</p>'
+      +'<p style="font-size:13px;color:#666;margin-top:10px">Action plan: Return to the Knowledge Organiser for each red/amber topic. Re-read the section, write key facts from memory, then retry those diagnostic questions. Aim to move all amber→green before the exam.</p></div>';
+  }
+
+  /* revision tips */
+  html+='<div class="card c-sky" style="margin-top:14px">'
+    +'<h3 style="color:#075985;margin-bottom:8px">📋 Unit 1 Exam Tips</h3>'
+    +'<div style="font-size:13px;color:#444;line-height:1.8">'
+    +'<p>• Learn ALL equations: photosynthesis, aerobic respiration, anaerobic respiration (both versions), magnification formula.</p>'
+    +'<p>• Know the five kingdoms — features AND examples for each.</p>'
+    +'<p>• Be precise with definitions: excretion ≠ egestion; osmosis must mention "selectively permeable membrane" and "water potential".</p>'
+    +'<p>• For enzyme questions: state "active site changes shape" not just "enzyme stops working".</p>'
+    +'<p>• For adaptation questions: always link structure to function — do not just list features.</p>'
+    +'<p>• Learn ALL food tests: iodine/starch; Benedict\'s/reducing sugar; Biuret/protein; emulsion/lipid.</p>'
+    +'<p>• Gas exchange = SA, thin walls, moist surface, maintained concentration gradient — learn all four for alveoli.</p>'
+    +'</div></div>';
+
+  html+='<div style="text-align:center;margin-top:24px"><button class="ab" onclick="sp(\'ko\')">Back to Knowledge Organiser →</button></div>';
+  document.getElementById('sm-wrap').innerHTML=html;
+}
+
+bSA();bDQ();bFU();
+</script>
+</body>
+</html>
